@@ -1,0 +1,48 @@
+
+{% extends "base.html" %}
+{% block title %}Add Transaction | ExpenseTrack{% endblock %}
+
+{% block content %}
+<div class="form-page">
+    <div class="form-card">
+        <h1>Add Transaction</h1>
+        <p class="muted">Record your income or expenses.</p>
+
+        <form method="POST">
+            <label>Transaction Type</label>
+            <select name="type" required>
+                <option value="">Select Type</option>
+                <option value="Income">Income</option>
+                <option value="Expense">Expense</option>
+            </select>
+
+            <label>Amount (₹)</label>
+            <input type="number" name="amount" min="0.01" step="0.01" placeholder="Enter amount" required>
+
+            <label>Category</label>
+            <select name="category" required>
+                <option value="">Select Category</option>
+                <option>Salary</option>
+                <option>Business</option>
+                <option>Food</option>
+                <option>Shopping</option>
+                <option>Travel</option>
+                <option>Education</option>
+                <option>Medical</option>
+                <option>Rent</option>
+                <option>Entertainment</option>
+                <option>Other</option>
+            </select>
+
+            <label>Date</label>
+            <input type="date" name="transaction_date" value="{{ today }}" required>
+
+            <label>Description</label>
+            <textarea name="description" rows="4" placeholder="Add a note (optional)"></textarea>
+
+            <button class="btn btn-primary full" type="submit">Save Transaction</button>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-light full">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

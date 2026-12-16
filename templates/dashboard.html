@@ -1,0 +1,85 @@
+
+{% extends "base.html" %}
+{% block title %}Dashboard | ExpenseTrack{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <div>
+        <h1>Dashboard</h1>
+        <p class="muted">Welcome, {{ session.get('user_name') }}! Here's your financial overview.</p>
+    </div>
+    <a href="{{ url_for('add_transaction') }}" class="btn btn-primary">+ Add Transaction</a>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card balance-card">
+        <p>Total Balance</p>
+        <h2>₹{{ "%.2f"|format(balance) }}</h2>
+        <span>Available balance</span>
+    </div>
+
+    <div class="stat-card">
+        <p>Total Income</p>
+        <h2 class="income-text">₹{{ "%.2f"|format(summary.total_income) }}</h2>
+        <span>Money received</span>
+    </div>
+
+    <div class="stat-card">
+        <p>Total Expenses</p>
+        <h2 class="expense-text">₹{{ "%.2f"|format(summary.total_expense) }}</h2>
+        <span>Money spent</span>
+    </div>
+</div>
+
+<div class="dashboard-grid">
+    <section class="panel chart-panel">
+        <h3>Income vs Expenses</h3>
+        <div class="chart-container">
+            <canvas id="financeChart"
+                data-income="{{ summary.total_income }}"
+                data-expense="{{ summary.total_expense }}">
+            </canvas>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <h3>Recent Transactions</h3>
+            <a href="{{ url_for('transactions') }}">View All</a>
+        </div>
+
+        {% if recent_transactions %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Date</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for item in recent_transactions %}
+                    <tr>
+                        <td>{{ item.category }}</td>
+                        <td>{{ item.transaction_date }}</td>
+                        <td>
+                            <span class="type-badge {{ item.type|lower }}">{{ item.type }}</span>
+                        </td>
+                        <td>₹{{ "%.2f"|format(item.amount) }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <p class="empty-state">No transactions yet. Add your first transaction!</p>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
